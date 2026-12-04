@@ -222,7 +222,7 @@ public class AllTags {
 		AMETHYST(MOD, "stone_types/galosphere/amethyst"),
 		LUMIERE(MOD, "stone_types/galosphere/lumiere"),
 
-		CERTUS_QUARTZ(FORGE, "certus_quartz/gems"),
+		CERTUS_QUARTZ(FORGE, "certus_quartz"),
 
 		AMETRINE_ORES(FORGE, "ametrine_ores"),
 		ANTHRACITE_ORES(FORGE, "anthracite_ores"),
