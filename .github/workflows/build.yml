@@ -3,12 +3,9 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      release:
-        description: Is this a release build?
-        type: boolean
-        required: true
-        default: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -34,22 +31,6 @@ jobs:
       # TODO: Enable when gametests work
       # - name: Run Gametests
       #   run: ./gradlew runGametestServer
-
-      - name: Publish to Maven [Releases]
-        if: ${{ github.event.inputs.release }}
-        run: >-
-          ./gradlew publishAllPublicationsToDevOsReleasesRepository
-          -PdevOsReleasesUsername="${{ secrets.MAVEN_USER }}"
-          -PdevOsReleasesPassword="${{ secrets.MAVEN_PASS }}"
-
-      - name: Publish to Maven [Snapshots]
-        if: ${{ !github.event.inputs.release }}
-        run: >-
-          ./gradlew publishAllPublicationsToDevOsSnapshotsRepository
-          -PdevOsSnapshotsUsername="${{ secrets.MAVEN_USER }}"
-          -PdevOsSnapshotsPassword="${{ secrets.MAVEN_PASS }}"
-
-      # TODO: add back CF and MR publishing at some point
 
       - name: Capture Build Artifacts
         uses: actions/upload-artifact@v4
