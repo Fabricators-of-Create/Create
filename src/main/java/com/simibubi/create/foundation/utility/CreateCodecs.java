@@ -103,9 +103,7 @@ public class CreateCodecs {
 			CompoundTag.CODEC.optionalFieldOf("Tag").forGetter(stack -> Optional.ofNullable(stack.getTag()))
 		).apply(instance, (fluid, amount, tag) -> {
 			FluidStack stack = new FluidStack(fluid, amount);
-			if (!stack.isEmpty())
-				tag.ifPresent(stack::setTag);
-			return stack;
+			return tag.isPresent() && !stack.isEmpty() ? new FluidStack(fluid, amount, tag.get()) : stack;
 		})
 	);
 

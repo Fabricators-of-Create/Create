@@ -10,7 +10,7 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "tag": "c:certus_quartz/gems"
+      "tag": "c:certus_quartz"
     }
   ],
   "processingTime": 200,

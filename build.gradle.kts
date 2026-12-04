@@ -1,3 +1,5 @@
+import org.gradle.api.tasks.bundling.AbstractArchiveTask
+
 plugins {
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.loom)
@@ -9,7 +11,24 @@ val buildNum = providers.environmentVariable("GITHUB_RUN_NUMBER")
     .getOrElse("local")
 
 val mcVer: String = libs.versions.minecraft.get()
-version = "6.0.8.1+$buildNum-mc$mcVer"
+val createVersion = "6.0.8.1"
+version = "$createVersion+$buildNum-mc$mcVer"
+
+// Only rename the distributable JAR when a fork version is explicitly supplied.
+providers.gradleProperty("forkVersion").orNull?.let { requestedForkVersion ->
+    val number = "(?:0|[1-9][0-9]*)"
+    val revision = "$number\\.$number\\.[a-z]"
+    val developmentVersion = Regex("0\\.$revision-(?:alpha|beta|prelease)")
+    val stableVersion = Regex("[1-9][0-9]*\\.$revision")
+    require(developmentVersion.matches(requestedForkVersion) || stableVersion.matches(requestedForkVersion)) {
+        "Invalid forkVersion '$requestedForkVersion': expected 0.<major>.<minor>.<letter>-<alpha|beta|prelease> " +
+            "for development, or <non-zero parent>.<major>.<minor>.<letter> for stable builds."
+    }
+
+    tasks.named<AbstractArchiveTask>("remapJar") {
+        archiveFileName.set("[Fabric$mcVer]Create-$createVersion-v.$requestedForkVersion.jar")
+    }
+}
 
 group = "com.simibubi.create"
 
